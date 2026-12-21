@@ -7,8 +7,6 @@
 
 /* eslint-disable @lichtblick/license-header -- our copyright, not BMW's, which the rule requires (FORK.md, "Licences") */
 
-/// <reference types="jest" />
-
 import { getContrastRatio } from "@mui/material/styles";
 
 import { createMuiTheme, palette } from "..";

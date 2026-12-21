@@ -9,6 +9,7 @@
     "declarationMap": false,
     "sourceMap": false,
     "experimentalDecorators": true,
-    "useUnknownInCatchVariables": false
+    "useUnknownInCatchVariables": false,
+    "types": ["jest"]
   }
 }
