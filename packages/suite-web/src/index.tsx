@@ -49,7 +49,10 @@ export async function main(getParams: () => Promise<MainParams> = async () => ({
   const isChrome = chromeVersion !== 0;
 
   const canRender = canRenderApp();
-  const banner = (
+  // Enabled Robotics: no warning in Firefox, which our browser tests cover; Edge, like Chrome,
+  // has none already (FORK.md, "Browser tests").
+  const isTestedBrowser = canRender && /Firefox\/\d+/.test(navigator.userAgent);
+  const banner = isTestedBrowser ? undefined : (
     <CompatibilityBanner
       isChrome={isChrome}
       currentVersion={chromeVersion}

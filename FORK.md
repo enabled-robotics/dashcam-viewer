@@ -30,6 +30,8 @@ Files we've added or changed:
 | [packages/theme/src/createMuiTheme.ts](packages/theme/src/createMuiTheme.ts) and [packages/theme/src/index.ts](packages/theme/src/index.ts) | Upstream files. We use our palette instead of upstream's |
 | [AppBar/index.tsx](packages/suite-base/src/components/AppBar/index.tsx), [DataSourceDialog/Start.tsx](packages/suite-base/src/components/DataSourceDialog/Start.tsx) and [AppSettingsDialog/AppSettingsDialog.tsx](packages/suite-base/src/components/AppSettingsDialog/AppSettingsDialog.tsx) in `packages/suite-base/src/components/` | Upstream files. We replace Lichtblick's logo with a menu icon in the app bar, and remove it from the start dialog and Settings → About |
 | [packages/suite-base/src/components/LichtblickLogoText.tsx](packages/suite-base/src/components/LichtblickLogoText.tsx) | Upstream file, now unused. We mark its export so upstream's unused-exports check passes. Deleting it would conflict every January, when upstream bumps the copyright year in every file |
+| [packages/er-browser-tests/](packages/er-browser-tests/), and its block in `yarn.lock` | Tests the image in Chrome, Edge and Firefox (see [Browser tests](#browser-tests)) |
+| [packages/suite-web/src/index.tsx](packages/suite-web/src/index.tsx) | Upstream file. No "unsupported browser" banner in Firefox, which our browser tests cover |
 
 Our palette starts from upstream's (`packages/theme/src/palette.ts`) and replaces its
 colours. If an upstream release changes that file, check whether ours needs the same
@@ -69,7 +71,7 @@ contain `+`.
 
 The [er-image.yml](.github/workflows/er-image.yml) workflow builds the image from
 upstream's `Dockerfile`, starts it to check that it serves the app with the right version
-and licence list, and then pushes it:
+and licence list, runs the [browser tests](#browser-tests) on it, and then pushes it:
 
 | Trigger | Image tags |
 |---|---|
@@ -82,6 +84,31 @@ The image itself is upstream's: Caddy serving the web app on port 8080. If you m
 layout at `/lichtblick/default-layout.json`, it becomes the default layout. The entrypoint
 writes it into `index.html` the first time the container starts, so after changing the
 layout you have to recreate the container; restarting it isn't enough.
+
+## Browser tests
+
+[packages/er-browser-tests/](packages/er-browser-tests/) checks the image the way the
+platform uses it, in Chrome, Edge and Firefox. It starts the image in Docker with a layout
+that has the same panels as the platform's, and opens a made-up recording through a small
+server that stands in for the platform's Envoy and recorder
+(`/viewer/?ds=remote-file&ds.url=…`). Every panel has to show the recording: the log line
+and the MiR's state as text, and the 3D view, the camera image and the plot by the colours
+of their pixels, since those panels draw on canvases, which is where browsers differ. The
+tests also fail on uncaught errors and on Lichtblick's "unsupported browser" banner, which
+we turn off for Firefox in `packages/suite-web/src/index.tsx`. Edge never showed it.
+
+The image workflow runs the tests on every image before pushing it, and uploads
+Playwright's report, with a screenshot from each browser, as the `browser-tests` artifact.
+To run them yourself (you need Docker):
+
+```sh
+docker build -t dashcam-viewer:test .    # or set VIEWER_IMAGE to a published image
+yarn playwright install firefox          # once; Chrome and Edge are the ones you have installed
+yarn workspace er-browser-tests test --project chrome --project firefox
+```
+
+The report ends up in `packages/er-browser-tests/out/report/`. Safari isn't tested and
+still shows the banner.
 
 ## Releasing
 
@@ -114,14 +141,14 @@ git merge v1.33.0
 ```
 
 1. Resolve conflicts. They can only be in the files we've changed (see the table above).
-   `yarn.lock` only conflicts if we've changed dependencies; if it does, take upstream's
-   version with `git checkout --theirs yarn.lock` and run `corepack yarn install`.
+   If `yarn.lock` conflicts, take upstream's version with `git checkout --theirs yarn.lock`
+   and run `corepack yarn install`, which adds our browser tests' block back.
 2. Look for new workflows from upstream with
    `git diff --name-status v1.32.1 v1.33.0 -- .github/workflows`. GitHub enables new
    workflows automatically, so disable any that don't belong here and add them to the list
    under [GitHub settings](#github-settings).
-3. Run `yarn test ci/`, then open a recording with the platform's layout in
-   `yarn web:serve`.
+3. Run `yarn test ci/` and the [browser tests](#browser-tests), then open a recording
+   with the platform's layout in `yarn web:serve`.
 4. Open a pull request into `develop` (upstream's branch-naming check accepts `sync/`
    branches). Merge it with a merge commit, not a squash. Squashing drops upstream's
    history, and the next upstream merge then conflicts everywhere.

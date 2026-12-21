@@ -134,6 +134,34 @@ jobs:
           # The version the app shows, in its code.
           docker exec viewer sh -c 'grep -lF "$1" /src/*.js' sh "$VERSION" >/dev/null
 
+      # The image in Chrome, Edge and Firefox: it plays a recording in every panel of a layout
+      # like the platform's, without a warning about the browser (FORK.md, "Browser tests").
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable yarn
+      - name: Restore Yarn's cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            .yarn/cache
+            **/node_modules
+          key: v5-${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: v5-${{ runner.os }}-yarn-
+      - run: yarn install --immutable
+      - name: Browser tests
+        run: |
+          # Chrome and Edge come with GitHub's runners; Firefox is Playwright's build of it.
+          command -v microsoft-edge-stable >/dev/null || yarn playwright install --with-deps msedge
+          yarn playwright install --with-deps firefox
+          yarn workspace er-browser-tests test
+      - name: Upload the browser tests' report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-tests
+          path: packages/er-browser-tests/out/report/
+
       - name: Log in to GitHub's container registry
         if: steps.version.outputs.push == 'true'
         uses: docker/login-action@v4

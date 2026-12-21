@@ -1,0 +1,16 @@
+{
+  "name": "er-browser-tests",
+  "description": "Enabled Robotics: the viewer's image plays a recording in Chrome, Edge and Firefox (FORK.md, \"Browser tests\")",
+  "private": true,
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@foxglove/schemas": "1.13.0",
+    "@lichtblick/tsconfig": "1.1.2",
+    "@mcap/core": "2.4.0",
+    "@playwright/test": "1.65.2",
+    "@types/pngjs": "^6.0.2",
+    "pngjs": "7.0.0"
+  }
+}

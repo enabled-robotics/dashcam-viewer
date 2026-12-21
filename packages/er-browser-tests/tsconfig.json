@@ -1,0 +1,8 @@
+{
+  "extends": "@lichtblick/tsconfig/base",
+  "include": ["./playwright.config.ts", "./src/**/*"],
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  }
+}

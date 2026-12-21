@@ -11294,6 +11294,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"er-browser-tests@workspace:packages/er-browser-tests":
+  version: 0.0.0-use.local
+  resolution: "er-browser-tests@workspace:packages/er-browser-tests"
+  dependencies:
+    "@foxglove/schemas": "npm:1.13.0"
+    "@lichtblick/tsconfig": "npm:1.1.2"
+    "@mcap/core": "npm:2.4.0"
+    "@playwright/test": "npm:1.65.2"
+    "@types/pngjs": "npm:^6.0.2"
+    pngjs: "npm:7.0.0"
+  languageName: unknown
+  linkType: soft
+
 "err-code@npm:^2.0.2":
   version: 2.0.3
   resolution: "err-code@npm:2.0.3"
