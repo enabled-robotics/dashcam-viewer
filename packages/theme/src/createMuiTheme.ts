@@ -7,8 +7,9 @@
 
 import { createTheme, Theme } from "@mui/material/styles";
 
+// Enabled Robotics: our brand colours (FORK.md).
+import * as palette from "./brand/palette";
 import * as components from "./components";
-import * as palette from "./palette";
 import { typography } from "./typography";
 
 type ThemePreference = "dark" | "light";

@@ -25,6 +25,13 @@ Files we've added or changed:
 | [.github/workflows/er-image.yml](.github/workflows/er-image.yml) | Builds, tests and publishes the Docker image |
 | [ci/ThirdPartyLicensesPlugin.ts](ci/ThirdPartyLicensesPlugin.ts) and its test | Writes `third-party-licenses.json` during the web build |
 | [web/webpack.config.ts](web/webpack.config.ts) | Upstream file. We add the licence plugin to the web build |
+| [packages/theme/src/brand/](packages/theme/src/brand/) | Our brand colours (the platform's brand and slate scales) and the palette built from them, with its test |
+| [packages/theme/jest.config.json](packages/theme/jest.config.json) and [packages/theme/src/test/setup.ts](packages/theme/src/test/setup.ts) | Run the theme package's tests, which upstream doesn't have |
+| [packages/theme/src/createMuiTheme.ts](packages/theme/src/createMuiTheme.ts) and [packages/theme/src/index.ts](packages/theme/src/index.ts) | Upstream files. We use our palette instead of upstream's |
+
+Our palette starts from upstream's (`packages/theme/src/palette.ts`) and replaces its
+colours. If an upstream release changes that file, check whether ours needs the same
+change.
 
 To see everything we've changed since an upstream release, run
 `git fetch upstream --tags` and then `git diff v1.32.1 develop --stat`.

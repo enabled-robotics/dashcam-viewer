@@ -6,5 +6,6 @@
 // file, You can obtain one at http://mozilla.org/MPL/2.0/
 
 export * from "./createMuiTheme";
-export * as palette from "./palette";
+// Enabled Robotics: our brand colours (FORK.md).
+export * as palette from "./brand/palette";
 export * from "./typography";
