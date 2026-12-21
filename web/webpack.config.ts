@@ -13,6 +13,7 @@ import {
   mainConfig,
 } from "@lichtblick/suite-web/src/webpackConfigs";
 
+import { withThirdPartyLicenses } from "../ci/ThirdPartyLicensesPlugin";
 import packageJson from "../package.json";
 
 const params: ConfigParams = {
@@ -24,4 +25,8 @@ const params: ConfigParams = {
 };
 
 // foxglove-depcheck-used: webpack-dev-server
-export default [devServerConfig(params), mainConfig(params)];
+// Enabled Robotics: third-party-licenses.json in the build output (FORK.md, "Licences").
+export default [
+  devServerConfig(params),
+  withThirdPartyLicenses(mainConfig(params), params.version),
+];
