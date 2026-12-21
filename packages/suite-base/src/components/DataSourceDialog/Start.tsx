@@ -12,7 +12,6 @@ import { useTranslation } from "react-i18next";
 import DataSourceOption from "@lichtblick/suite-base/components/DataSourceDialog/DataSourceOption";
 import SidebarItems from "@lichtblick/suite-base/components/DataSourceDialog/SidebarItems";
 import { useStyles } from "@lichtblick/suite-base/components/DataSourceDialog/index.style";
-import LichtblickLogoText from "@lichtblick/suite-base/components/LichtblickLogoText";
 import Stack from "@lichtblick/suite-base/components/Stack";
 import TextMiddleTruncate from "@lichtblick/suite-base/components/TextMiddleTruncate";
 import { APP_CONFIG } from "@lichtblick/suite-base/constants/config";
@@ -64,7 +63,7 @@ export default function Start(): React.JSX.Element {
   return (
     <Stack className={classes.grid}>
       <header className={classes.header}>
-        <LichtblickLogoText color="primary" className={classes.logo} />
+        {/* Enabled Robotics: no Lichtblick logo (FORK.md). */}
       </header>
       <Stack className={classes.content}>
         <Stack gap={4}>

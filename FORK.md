@@ -28,6 +28,8 @@ Files we've added or changed:
 | [packages/theme/src/brand/](packages/theme/src/brand/) | Our brand colours (the platform's brand and slate scales) and the palette built from them, with its test |
 | [packages/theme/jest.config.json](packages/theme/jest.config.json) and [packages/theme/src/test/setup.ts](packages/theme/src/test/setup.ts) | Run the theme package's tests, which upstream doesn't have |
 | [packages/theme/src/createMuiTheme.ts](packages/theme/src/createMuiTheme.ts) and [packages/theme/src/index.ts](packages/theme/src/index.ts) | Upstream files. We use our palette instead of upstream's |
+| [AppBar/index.tsx](packages/suite-base/src/components/AppBar/index.tsx), [DataSourceDialog/Start.tsx](packages/suite-base/src/components/DataSourceDialog/Start.tsx) and [AppSettingsDialog/AppSettingsDialog.tsx](packages/suite-base/src/components/AppSettingsDialog/AppSettingsDialog.tsx) in `packages/suite-base/src/components/` | Upstream files. We replace Lichtblick's logo with a menu icon in the app bar, and remove it from the start dialog and Settings → About |
+| [packages/suite-base/src/components/LichtblickLogoText.tsx](packages/suite-base/src/components/LichtblickLogoText.tsx) | Upstream file, now unused. We mark its export so upstream's unused-exports check passes. Deleting it would conflict every January, when upstream bumps the copyright year in every file |
 
 Our palette starts from upstream's (`packages/theme/src/palette.ts`) and replaces its
 colours. If an upstream release changes that file, check whether ours needs the same

@@ -7,6 +7,8 @@
 
 import { SvgIcon, SvgIconProps } from "@mui/material";
 
+// Enabled Robotics: unused since we removed the logo, but kept so upstream's changes merge (FORK.md).
+// ts-unused-exports:disable-next-line
 export default function LichtblickLogoText(props: SvgIconProps): React.JSX.Element {
   return (
     <SvgIcon viewBox="0 0 909 204" {...props}>
