@@ -34,6 +34,16 @@ export default defineConfig({
   projects: [
     { name: "chrome", use: { ...devices["Desktop Chrome"], channel: "chrome", viewport } },
     { name: "edge", use: { ...devices["Desktop Edge"], channel: "msedge", viewport } },
-    { name: "firefox", use: { ...devices["Desktop Firefox"], viewport } },
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        viewport,
+        // Without a GPU (CI's runners), headless Firefox has no WebGL, which the 3D and Image
+        // panels need. Visible, on a virtual display (xvfb-run in er-image.yml), it renders in
+        // software, as Chrome and Edge do headless (Playwright's --enable-unsafe-swiftshader).
+        headless: !process.env.CI,
+      },
+    },
   ],
 });

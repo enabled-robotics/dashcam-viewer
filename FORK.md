@@ -110,6 +110,10 @@ yarn workspace er-browser-tests test --project chrome --project firefox
 The report ends up in `packages/er-browser-tests/out/report/`. Safari isn't tested and
 still shows the banner.
 
+GitHub's runners have no GPU. Chrome and Edge then draw WebGL in software by themselves, but
+headless Firefox can't create a WebGL context at all, so with `CI` set, Firefox runs visible
+and the workflow starts the tests under `xvfb-run`, on a virtual display.
+
 ## Releasing
 
 ```sh

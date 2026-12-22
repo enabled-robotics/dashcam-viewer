@@ -154,7 +154,9 @@ jobs:
           # Chrome and Edge come with GitHub's runners; Firefox is Playwright's build of it.
           command -v microsoft-edge-stable >/dev/null || yarn playwright install --with-deps msedge
           yarn playwright install --with-deps firefox
-          yarn workspace er-browser-tests test
+          # Firefox runs visible on a virtual display: headless, it has no WebGL without a GPU.
+          command -v xvfb-run >/dev/null || sudo apt-get install --yes xvfb
+          xvfb-run --auto-servernum yarn workspace er-browser-tests test
       - name: Upload the browser tests' report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
