@@ -23,6 +23,10 @@ import { RECORDING_URL } from "./server";
 
 const VIEWER = `/viewer/?ds=remote-file&ds.url=${encodeURIComponent(RECORDING_URL)}&time=${SEEK}`;
 
+/** The warnings of packages/suite-web/src/CompatibilityBanner.tsx, in our wording. */
+const UNTESTED = "This browser isn’t tested with the viewer. It works in Chrome, Edge and Firefox.";
+const WARNING = /isn’t tested with the viewer|can’t run the viewer|outdated version of Chrome/;
+
 /** How many of an element's pixels match: what's on screen, canvases included. */
 async function countPixels(
   element: Locator,
@@ -90,6 +94,22 @@ test("shows no warning about the browser", async ({ page }) => {
 
   // The app is there: the recording's log line, so the banner had its chance to show.
   await expect(panel(page, "RosOut!output")).toContainText(LOG_LINE, { timeout: 30_000 });
-  await expect(page.getByText(/unsupported browser|outdated version of Chrome/)).toHaveCount(0);
+  await expect(page.getByText(WARNING)).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test.describe("in a browser the tests don't cover", () => {
+  // Safari's, which the app takes for neither Chrome nor Firefox.
+  test.use({
+    userAgent:
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
+  });
+
+  test("warns in our words, not Lichtblick's", async ({ page }) => {
+    await page.goto(VIEWER);
+
+    await expect(page.getByText(UNTESTED, { exact: true })).toBeVisible({ timeout: 30_000 });
+    await expect(panel(page, "RosOut!output")).toContainText(LOG_LINE, { timeout: 30_000 });
+    await expect(page.getByText(/Lichtblick/)).toHaveCount(0);
+  });
 });

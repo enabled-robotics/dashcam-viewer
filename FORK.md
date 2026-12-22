@@ -31,7 +31,8 @@ Files we've added or changed:
 | [AppBar/index.tsx](packages/suite-base/src/components/AppBar/index.tsx), [DataSourceDialog/Start.tsx](packages/suite-base/src/components/DataSourceDialog/Start.tsx) and [AppSettingsDialog/AppSettingsDialog.tsx](packages/suite-base/src/components/AppSettingsDialog/AppSettingsDialog.tsx) in `packages/suite-base/src/components/` | Upstream files. We replace Lichtblick's logo with a menu icon in the app bar, and remove it from the start dialog and Settings → About |
 | [packages/suite-base/src/components/LichtblickLogoText.tsx](packages/suite-base/src/components/LichtblickLogoText.tsx) | Upstream file, now unused. We mark its export so upstream's unused-exports check passes. Deleting it would conflict every January, when upstream bumps the copyright year in every file |
 | [packages/er-browser-tests/](packages/er-browser-tests/), and its block in `yarn.lock` | Tests the image in Chrome, Edge and Firefox (see [Browser tests](#browser-tests)) |
-| [packages/suite-web/src/index.tsx](packages/suite-web/src/index.tsx) | Upstream file. No "unsupported browser" banner in Firefox, which our browser tests cover |
+| [packages/suite-web/src/index.tsx](packages/suite-web/src/index.tsx) | Upstream file. No browser warning in Firefox, which our browser tests cover |
+| [packages/suite-web/src/CompatibilityBanner.tsx](packages/suite-web/src/CompatibilityBanner.tsx) | Upstream file. The browser warning in our words: it names the browsers we test instead of Lichtblick and its documentation |
 
 Our palette starts from upstream's (`packages/theme/src/palette.ts`) and replaces its
 colours. If an upstream release changes that file, check whether ours needs the same
@@ -94,8 +95,10 @@ server that stands in for the platform's Envoy and recorder
 (`/viewer/?ds=remote-file&ds.url=…`). Every panel has to show the recording: the log line
 and the MiR's state as text, and the 3D view, the camera image and the plot by the colours
 of their pixels, since those panels draw on canvases, which is where browsers differ. The
-tests also fail on uncaught errors and on Lichtblick's "unsupported browser" banner, which
-we turn off for Firefox in `packages/suite-web/src/index.tsx`. Edge never showed it.
+tests also fail on uncaught errors and on the browser warning, which we turn off for
+Firefox in `packages/suite-web/src/index.tsx`; Edge never showed it. With Safari's user
+agent, they check that the warning is ours (`CompatibilityBanner.tsx`) and doesn't mention
+Lichtblick.
 
 The image workflow runs the tests on every image before pushing it, and uploads
 Playwright's report, with a screenshot from each browser, as the `browser-tests` artifact.
@@ -107,8 +110,8 @@ yarn playwright install firefox          # once; Chrome and Edge are the ones yo
 yarn workspace er-browser-tests test --project chrome --project firefox
 ```
 
-The report ends up in `packages/er-browser-tests/out/report/`. Safari isn't tested and
-still shows the banner.
+The report ends up in `packages/er-browser-tests/out/report/`. Safari itself isn't tested
+and still shows the warning.
 
 GitHub's runners have no GPU. Chrome and Edge then draw WebGL in software by themselves, but
 headless Firefox can't create a WebGL context at all, so with `CI` set, Firefox runs visible

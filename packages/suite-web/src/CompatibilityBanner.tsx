@@ -9,7 +9,6 @@ import { Dismiss20Filled, Warning24Filled } from "@fluentui/react-icons";
 import {
   Button,
   IconButton,
-  Link,
   ThemeProvider as MuiThemeProvider,
   Portal,
   Typography,
@@ -91,10 +90,14 @@ function CompatibilityBannerBase({
 }): React.JSX.Element {
   const { classes, cx } = useStyles();
 
-  const prompt = isChrome
-    ? "You’re using an outdated version of Chrome."
-    : "You’re using an unsupported browser.";
-  const fixText = isChrome ? "Update Chrome" : "Download Chrome";
+  // Enabled Robotics: our wording, which names neither Lichtblick nor its documentation, and the
+  // browsers our browser tests cover (FORK.md, "Browser tests").
+  let prompt = "This browser can’t run the viewer. Use a current Chrome, Edge or Firefox.";
+  if (isChrome) {
+    prompt = `You’re using an outdated version of Chrome. The viewer needs Chrome ${MINIMUM_CHROME_VERSION} or later.`;
+  } else if (isDismissable) {
+    prompt = "This browser isn’t tested with the viewer. It works in Chrome, Edge and Firefox.";
+  }
 
   return (
     <div className={cx(classes.root, { [classes.fullscreen]: !isDismissable })}>
@@ -102,38 +105,24 @@ function CompatibilityBannerBase({
         <Warning24Filled className={classes.icon} />
 
         <div>
-          <Typography variant="subtitle2">
-            {prompt} Lichtblick currently requires Chrome v{MINIMUM_CHROME_VERSION}+.
-          </Typography>
-
-          {!isChrome && (
-            <Typography variant="body2">
-              Check out our{" "}
-              <Link
-                color="inherit"
-                href="https://lichtblick-suite.github.io/docs/browser-support"
-                target="_blank"
-              >
-                Browser Support documentation
-              </Link>{" "}
-              for more information.
-            </Typography>
-          )}
+          <Typography variant="subtitle2">{prompt}</Typography>
         </div>
       </Stack>
 
       <Stack direction="row" gap={1} alignItems="center">
-        <Button
-          href="https://www.google.com/chrome/"
-          target="_blank"
-          rel="noreferrer"
-          color="inherit"
-          variant="outlined"
-          size="small"
-          className={classes.button}
-        >
-          {fixText}
-        </Button>
+        {isChrome && (
+          <Button
+            href="https://www.google.com/chrome/"
+            target="_blank"
+            rel="noreferrer"
+            color="inherit"
+            variant="outlined"
+            size="small"
+            className={classes.button}
+          >
+            Update Chrome
+          </Button>
+        )}
 
         {isDismissable && (
           <IconButton edge="end" color="inherit" size="small" onClick={onDismiss}>
