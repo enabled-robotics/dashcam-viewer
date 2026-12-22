@@ -33,6 +33,7 @@ Files we've added or changed:
 | [packages/er-browser-tests/](packages/er-browser-tests/), and its block in `yarn.lock` | Tests the image in Chrome, Edge and Firefox (see [Browser tests](#browser-tests)) |
 | [packages/suite-web/src/index.tsx](packages/suite-web/src/index.tsx) | Upstream file. No browser warning in Firefox, which our browser tests cover |
 | [packages/suite-web/src/CompatibilityBanner.tsx](packages/suite-web/src/CompatibilityBanner.tsx) | Upstream file. The browser warning in our words: it names the browsers we test instead of Lichtblick and its documentation |
+| `yarn.lock`: hast-util-raw 9.2.2 and hast-util-from-html 2.1.0 (`corepack yarn up -R hast-util-raw hast-util-from-html`) | Security fix that upstream 1.32.1 doesn't have: the web app gets parse5 8.1.1 ([GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84)). CI's npm audit still fails on parse5 7.3.0 in jsdom, which only the Jest tests use, and on plist, which only the desktop app uses |
 
 Our palette starts from upstream's (`packages/theme/src/palette.ts`) and replaces its
 colours. If an upstream release changes that file, check whether ours needs the same
@@ -149,7 +150,8 @@ git merge v1.33.0
 
 1. Resolve conflicts. They can only be in the files we've changed (see the table above).
    If `yarn.lock` conflicts, take upstream's version with `git checkout --theirs yarn.lock`
-   and run `corepack yarn install`, which adds our browser tests' block back.
+   and run `corepack yarn install`, which adds our browser tests' block back. Then redo
+   the security fixes in the table that the upstream release doesn't have yet.
 2. Look for new workflows from upstream with
    `git diff --name-status v1.32.1 v1.33.0 -- .github/workflows`. GitHub enables new
    workflows automatically, so disable any that don't belong here and add them to the list
